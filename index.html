@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>
+      How a Blockchain Transaction Is Verified and Added to the Chain
+    </title>
+    <meta
+      name="description"
+      content="An immersive 3D presentation: from transaction to blockchain."
+    />
+    <meta name="theme-color" content="#071426" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+  </head>
+  <body class="is-loading">
+    <!-- ============ LOADING SCREEN ============ -->
+    <div id="loader" role="status" aria-live="polite">
+      <div class="loader-stage">
+        <div class="loader-cube">
+          <i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+      <p class="loader-title">INITIALIZING BLOCKCHAIN</p>
+      <div class="loader-bar"><span id="loader-fill"></span></div>
+      <p class="loader-hint" id="loader-hint">Preparing 3D engine…</p>
+    </div>
+
+    <!-- ============ PERSISTENT 3D CANVAS ============ -->
+    <canvas id="bg3d" aria-hidden="true"></canvas>
+    <div class="bg-fallback" aria-hidden="true"></div>
+
+    <noscript
+      ><p class="noscript">This presentation needs JavaScript.</p></noscript
+    >
+
+    <!-- ============ SLIDES ============ -->
+    <main id="deck">
+      <!-- SLIDE 01 — INTRODUCTION (Speaker 1) -->
+      <section
+        class="slide layout-left"
+        data-speaker="1"
+        data-title="Introduction"
+        aria-label="Slide 1: Introduction"
+      >
+        <div class="content">
+          <p class="kicker reveal">
+            University presentation · December 8, 2026
+          </p>
+          <h1 class="split">
+            HOW A BLOCKCHAIN TRANSACTION IS VERIFIED AND ADDED TO THE CHAIN
+          </h1>
+          <p class="subtitle reveal">From Transaction to Blockchain</p>
+          <ul class="speakers reveal">
+            <li>
+              <span class="sp-label">Speaker 1</span
+              ><span
+                class="name"
+                contenteditable="true"
+                spellcheck="false"
+                data-speaker="1"
+                title="Click to edit"
+                >[Rayane]</span
+              >
+            </li>
+            <li>
+              <span class="sp-label">Speaker 2</span
+              ><span
+                class="name"
+                contenteditable="true"
+                spellcheck="false"
+                data-speaker="2"
+                title="Click to edit"
+                >[Hassan]</span
+              >
+            </li>
+            <li>
+              <span class="sp-label">Speaker 3</span
+              ><span
+                class="name"
+                contenteditable="true"
+                spellcheck="false"
+                data-speaker="3"
+                title="Click to edit"
+                >[Moheieddine]</span
+              >
+            </li>
+            <li>
+              <span class="sp-label">Speaker 4</span
+              ><span
+                class="name"
+                contenteditable="true"
+                spellcheck="false"
+                data-speaker="4"
+                title="Click to edit"
+                >[Sainliou]</span
+              >
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SLIDE 02 — WHAT IS BLOCKCHAIN? (Speaker 1) -->
+      <section
+        class="slide layout-left"
+        data-speaker="1"
+        data-title="What is Blockchain?"
+        aria-label="Slide 2: What is blockchain?"
+      >
+        <div class="content">
+          <div class="panel">
+            <p class="kicker reveal">The basics</p>
+            <h2 class="split">WHAT IS BLOCKCHAIN?</h2>
+            <ul class="points">
+              <li class="reveal">A <b>decentralized</b> digital ledger</li>
+              <li class="reveal">Data is stored in <b>connected blocks</b></li>
+              <li class="reveal">Many computers <b>maintain</b> the network</li>
+              <li class="reveal">
+                <b>Cryptography</b> helps protect information
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 03 — TRANSACTION INITIATION (Speaker 2) -->
+      <section
+        class="slide layout-left"
+        data-speaker="2"
+        data-title="Transaction Initiation"
+        aria-label="Slide 3: Transaction initiation"
+      >
+        <div class="content">
+          <div class="panel">
+            <p class="kicker reveal">Step 1</p>
+            <h2 class="split">TRANSACTION INITIATION</h2>
+            <ul class="points">
+              <li class="reveal">
+                <b>Alice</b> wants to send cryptocurrency to <b>Bob</b>
+              </li>
+              <li class="reveal">She creates a <b>transaction</b></li>
+              <li class="reveal">It holds the <b>payment information</b></li>
+            </ul>
+            <div class="flow reveal">
+              <span>ALICE</span><i></i><span>TRANSACTION</span><i></i
+              ><span>BOB</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 04 — DIGITAL SIGNATURE & BROADCASTING (Speaker 2) -->
+      <section
+        class="slide layout-left"
+        data-speaker="2"
+        data-title="Digital Signature &amp; Broadcasting"
+        aria-label="Slide 4: Digital signature and broadcasting"
+      >
+        <div class="content">
+          <div class="panel">
+            <p class="kicker reveal">Step 2</p>
+            <h2 class="split">DIGITAL SIGNATURE &amp; BROADCASTING</h2>
+            <ul class="points">
+              <li class="reveal">The sender uses a <b>private key</b></li>
+              <li class="reveal">A <b>digital signature</b> is created</li>
+              <li class="reveal">
+                The transaction is <b>broadcast</b> to the network
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 05 — TRANSACTION VERIFICATION (Speaker 2) -->
+      <section
+        class="slide layout-top"
+        data-speaker="2"
+        data-title="Transaction Verification"
+        aria-label="Slide 5: Transaction verification"
+      >
+        <div class="content">
+          <div class="panel">
+            <p class="kicker reveal">Step 3</p>
+            <h2 class="split">TRANSACTION VERIFICATION</h2>
+            <ul class="points cols">
+              <li class="reveal">Nodes check the <b>digital signature</b></li>
+              <li class="reveal">They verify the <b>transaction rules</b></li>
+              <li class="reveal">They check the <b>funds can be spent</b></li>
+              <li class="reveal"><b>Invalid</b> transactions are rejected</li>
+            </ul>
+            <div class="outcomes reveal">
+              <span class="chip ok">VALID <i>→</i> ACCEPTED</span>
+              <span class="chip bad">INVALID <i>→</i> REJECTED</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 06 — BLOCK CREATION (Speaker 3) -->
+      <section
+        class="slide layout-left"
+        data-speaker="3"
+        data-title="Block Creation"
+        aria-label="Slide 6: Block creation"
+      >
+        <div class="content">
+          <div class="panel">
+            <p class="kicker reveal">Step 4</p>
+            <h2 class="split">BLOCK CREATION</h2>
+            <ul class="points">
+              <li class="reveal"><b>Valid transactions</b> are collected</li>
+              <li class="reveal">They form a <b>candidate block</b></li>
+              <li class="reveal">
+                The block links to the <b>previous block</b>
+              </li>
+              <li class="reveal">The <b>protocol</b> defines the structure</li>
+            </ul>
+            <p class="note reveal">
+              Example fields only. Block structures vary by blockchain.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 07 — CONSENSUS MECHANISM (Speaker 3) -->
+      <section
+        class="slide layout-split"
+        data-speaker="3"
+        data-title="Consensus Mechanism"
+        aria-label="Slide 7: Consensus mechanism"
+      >
+        <div class="top-title">
+          <p class="kicker reveal">Step 5</p>
+          <h2 class="split">CONSENSUS MECHANISM</h2>
+        </div>
+        <div class="half half-l">
+          <div class="panel">
+            <span class="tag reveal">BITCOIN</span>
+            <h3 class="reveal">PROOF OF WORK <small>(PoW)</small></h3>
+            <ul class="points">
+              <li class="reveal">
+                Miners compete to solve a <b>cryptographic puzzle</b>
+              </li>
+              <li class="reveal">Bitcoin uses <b>Proof of Work</b></li>
+            </ul>
+          </div>
+        </div>
+        <div class="half half-r">
+          <div class="panel violet">
+            <span class="tag reveal">ETHEREUM</span>
+            <h3 class="reveal">PROOF OF STAKE <small>(PoS)</small></h3>
+            <ul class="points">
+              <li class="reveal">
+                Validators <b>stake</b> cryptocurrency to take part
+              </li>
+              <li class="reveal">Ethereum uses <b>Proof of Stake</b></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 08 — BLOCK VALIDATION & ACCEPTANCE (Speaker 3) -->
+      <section
+        class="slide layout-top"
+        data-speaker="3"
+        data-title="Block Validation &amp; Acceptance"
+        aria-label="Slide 8: Block validation and acceptance"
+      >
+        <div class="content">
+          <div class="panel">
+            <p class="kicker reveal">Step 6</p>
+            <h2 class="split">BLOCK VALIDATION &amp; ACCEPTANCE</h2>
+            <ul class="points cols">
+              <li class="reveal">
+                The proposed block is <b>shared</b> with the network
+              </li>
+              <li class="reveal">Nodes check the <b>block rules</b></li>
+              <li class="reveal"><b>Consensus</b> helps decide acceptance</li>
+              <li class="reveal"><b>Invalid</b> blocks are rejected</li>
+            </ul>
+            <p class="note reveal">
+              Consensus and finality differ between blockchains.
+            </p>
+          </div>
+        </div>
+        <div id="stage-bar" class="stage-bar reveal">
+          <div data-stage="1"><b>01</b><span>BLOCK BROADCAST</span></div>
+          <div data-stage="2"><b>02</b><span>RULES CHECK</span></div>
+          <div data-stage="3"><b>03</b><span>CONSENSUS</span></div>
+          <div data-stage="4"><b>04</b><span>ACCEPTED / REJECTED</span></div>
+        </div>
+      </section>
+
+      <!-- SLIDE 09 — ADDING THE BLOCK TO THE CHAIN (Speaker 4) -->
+      <section
+        class="slide layout-top"
+        data-speaker="4"
+        data-title="Adding the Block to the Chain"
+        aria-label="Slide 9: Adding the block to the chain"
+      >
+        <div class="content">
+          <div class="panel">
+            <p class="kicker reveal">Step 7</p>
+            <h2 class="split">ADDING THE BLOCK TO THE CHAIN</h2>
+            <ul class="points cols">
+              <li class="reveal">
+                The accepted block links to the <b>previous block</b>
+              </li>
+              <li class="reveal">
+                <b>Cryptographic links</b> help protect the history
+              </li>
+              <li class="reveal">The blockchain <b>grows</b> over time</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10 — THE BLOCKCHAIN GROWS (Speaker 4) -->
+      <section
+        class="slide layout-left"
+        data-speaker="4"
+        data-title="The Blockchain Grows"
+        aria-label="Slide 10: The blockchain grows"
+      >
+        <div class="content">
+          <div class="panel">
+            <p class="kicker reveal">The result</p>
+            <h2 class="split">THE BLOCKCHAIN GROWS</h2>
+            <ul class="points">
+              <li class="reveal">Blocks form a <b>chronological record</b></li>
+              <li class="reveal">
+                Each block connects to <b>earlier blocks</b>
+              </li>
+              <li class="reveal">
+                The network keeps <b>copies</b> of the ledger
+              </li>
+              <li class="reveal">The chain <b>keeps growing</b></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11 — CONCLUSION (Speaker 4) -->
+      <section
+        class="slide layout-center"
+        data-speaker="4"
+        data-title="The Power of Blockchain"
+        aria-label="Slide 11: Conclusion"
+      >
+        <div class="end-top">
+          <p class="kicker reveal">Conclusion</p>
+          <h2 class="split">THE POWER OF BLOCKCHAIN</h2>
+        </div>
+        <div class="pillars">
+          <div class="pillar reveal">
+            <b>SECURITY</b><span>Cryptography protects data</span>
+          </div>
+          <div class="pillar reveal">
+            <b>TRANSPARENCY</b><span>Records are shared</span>
+          </div>
+          <div class="pillar reveal">
+            <b>DECENTRALIZATION</b><span>No single point of control</span>
+          </div>
+        </div>
+        <p class="quote reveal">
+          “Trust is built through cryptography, consensus and decentralization.”
+        </p>
+        <p class="thanks">THANK YOU FOR YOUR ATTENTION</p>
+      </section>
+    </main>
+
+    <!-- ============ TRANSITION FX ============ -->
+    <div id="fx" aria-hidden="true"></div>
+
+    <!-- ============ HUD ============ -->
+    <header class="hud hud-top">
+      <div class="brand">
+        <span class="brand-dot"></span>BLOCKCHAIN · DEC 8, 2026
+      </div>
+      <div class="speaker-ind" id="speaker-ind" aria-live="polite">
+        <span class="si-dots"><i></i><i></i><i></i><i></i></span>
+        <span class="si-text" id="si-text">SPEAKER 1</span>
+      </div>
+    </header>
+
+    <nav class="hud hud-bottom" aria-label="Presentation controls">
+      <button
+        class="ico-btn"
+        id="btn-prev"
+        aria-label="Previous slide"
+        title="Previous (←)"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M15 5l-7 7 7 7" />
+        </svg>
+      </button>
+      <div class="counter" aria-live="off">
+        <span id="cur">01</span><em>/</em><span id="tot">11</span>
+      </div>
+      <button
+        class="ico-btn"
+        id="btn-next"
+        aria-label="Next slide"
+        title="Next (→ or Space)"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
+      <span class="sep"></span>
+      <button
+        class="ico-btn"
+        id="btn-overview"
+        aria-label="Slide overview"
+        title="Overview (O)"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linejoin="round"
+        >
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" />
+          <rect x="14" y="14" width="7" height="7" rx="1" />
+        </svg>
+      </button>
+      <button
+        class="ico-btn"
+        id="btn-fs"
+        aria-label="Fullscreen"
+        title="Fullscreen (F)"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+        </svg>
+      </button>
+      <button
+        class="ico-btn"
+        id="btn-restart"
+        aria-label="Restart presentation"
+        title="Restart (Home)"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+          <path d="M3 3v5h5" />
+        </svg>
+      </button>
+    </nav>
+
+    <div id="progress" aria-hidden="true"><span id="progress-fill"></span></div>
+
+    <!-- ============ OVERVIEW ============ -->
+    <div id="overview" hidden>
+      <div class="ov-head">
+        <span>SLIDE OVERVIEW</span
+        ><button class="ico-btn" id="ov-close" aria-label="Close overview">
+          ✕
+        </button>
+      </div>
+      <div class="ov-grid" id="ov-grid"></div>
+    </div>
+
+    <div id="toast" role="alert" hidden></div>
+
+    <!-- ============ SCRIPTS ============ -->
+    <!-- Three.js r128: CDN first, jsDelivr second, local copy (js/vendor/three.min.js) third -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+      window.THREE ||
+        document.write(
+          '<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"><\/script>',
+        );
+    </script>
+    <script>
+      window.THREE ||
+        document.write('<script src="js/vendor/three.min.js"><\/script>');
+    </script>
+    <script src="js/animations.js"></script>
+    <script src="js/scenes3d.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,80 @@
+/* ==========================================================================
+   animations.css — keyframes, loader cube, transition FX, thank-you finale
+   ========================================================================== */
+
+/* ---------- Loader cube (CSS 3D) ---------- */
+.loader-cube { width: 70px; height: 70px; position: relative; transform-style: preserve-3d; animation: cubeSpin 6s linear infinite; }
+.loader-cube i {
+  position: absolute; inset: 0; border: 2px solid var(--cyan);
+  background: rgba(22,198,212,.07); box-shadow: 0 0 18px rgba(22,198,212,.45) inset, 0 0 12px rgba(22,198,212,.3);
+}
+.loader-cube i:nth-child(1) { transform: translateZ(35px); }
+.loader-cube i:nth-child(2) { transform: rotateY(180deg) translateZ(35px); }
+.loader-cube i:nth-child(3) { transform: rotateY(90deg) translateZ(35px); }
+.loader-cube i:nth-child(4) { transform: rotateY(-90deg) translateZ(35px); }
+.loader-cube i:nth-child(5) { transform: rotateX(90deg) translateZ(35px); }
+.loader-cube i:nth-child(6) { transform: rotateX(-90deg) translateZ(35px); }
+@keyframes cubeSpin { to { transform: rotateX(360deg) rotateY(360deg); } }
+
+.loader-title { animation: pulseText 2.4s ease-in-out infinite; }
+@keyframes pulseText { 50% { opacity: .55; } }
+
+/* ---------- Slide transition FX: cyan flash + particle streaks ---------- */
+#fx { position: fixed; inset: 0; z-index: 20; pointer-events: none; overflow: hidden; opacity: 0; }
+#fx.go { animation: fxFlash 1.3s ease-out; }
+#fx .streak {
+  position: absolute; left: -35%; height: 2px; width: 28%; opacity: 0;
+  background: linear-gradient(90deg, transparent, var(--cyan), #fff, transparent);
+  filter: drop-shadow(0 0 6px var(--cyan));
+}
+#fx.go .streak { animation: streak .95s cubic-bezier(.2,.6,.2,1) var(--sd, 0s) forwards; }
+#fx.rev { transform: scaleX(-1); }
+@keyframes fxFlash {
+  0%   { opacity: 0; background: radial-gradient(circle at 50% 50%, rgba(22,198,212,0), transparent 60%); }
+  30%  { opacity: 1; background: radial-gradient(circle at 50% 50%, rgba(22,198,212,.20), transparent 68%); }
+  100% { opacity: 0; }
+}
+@keyframes streak {
+  0%   { transform: translateX(0); opacity: 0; }
+  15%  { opacity: 1; }
+  100% { transform: translateX(520%); opacity: 0; }
+}
+
+/* ---------- Brand / indicator micro-animations ---------- */
+.brand-dot { animation: dotPulse 2.4s ease-in-out infinite; }
+@keyframes dotPulse { 50% { box-shadow: 0 0 20px var(--cyan); transform: scale(1.25); } }
+
+.si-text { display: inline-block; animation: siIn .5s ease; }
+@keyframes siIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Active outcome chips glow gently */
+.is-ready .slide.active .chip.ok  { animation: glowOk 2.6s ease-in-out 2s infinite; }
+.is-ready .slide.active .chip.bad { animation: glowBad 2.6s ease-in-out 3.2s infinite; }
+@keyframes glowOk  { 50% { box-shadow: 0 0 36px rgba(46,230,166,.45); } }
+@keyframes glowBad { 50% { box-shadow: 0 0 36px rgba(255,77,106,.45); } }
+
+/* Flow line shimmer on slide 3 */
+.flow i { background-size: 200% 100%; animation: flowMove 2.4s linear infinite; }
+@keyframes flowMove { to { background-position: -200% 0; } }
+
+/* ---------- Final thank-you animation ---------- */
+.is-ready .slide.active .thanks {
+  animation: thanksIn 2.2s cubic-bezier(.2,.8,.2,1) 4.2s forwards, thanksGlow 3s ease-in-out 6.4s infinite;
+}
+@keyframes thanksIn {
+  from { opacity: 0; letter-spacing: 1.1em; filter: blur(8px); }
+  to   { opacity: 1; letter-spacing: .5em;  filter: none; }
+}
+@keyframes thanksGlow { 50% { text-shadow: 0 0 36px rgba(22,198,212,1), 0 0 60px rgba(120,107,255,.6); } }
+
+/* Pillars lift slightly in sequence once revealed */
+.is-ready .slide.active .pillar { animation: floatY 6s ease-in-out 3s infinite; }
+.is-ready .slide.active .pillar:nth-child(2) { animation-delay: 3.8s; }
+.is-ready .slide.active .pillar:nth-child(3) { animation-delay: 4.6s; }
+@keyframes floatY { 50% { translate: 0 -6px; } }
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
+  .thanks { opacity: 1 !important; }
+}
